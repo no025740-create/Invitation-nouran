@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdelrahman & Nouran — Engagement Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy-dark: #360711;
+      --burgundy-main: #580c1f;
+      --burgundy-light: #78142d;
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dark: #aa7c11;
+      --cream-bg: #fdfbf7;
+      --text-dark: #2c0810;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdelrahman & Nouran</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:Georgia,serif}
+  body{background:#4a0818;color:#f7e5b7;text-align:center;scroll-behavior:smooth}
+  #env{position:fixed;inset:0;background:#4a0818;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9;cursor:pointer;transition:.6s}
+  .box{width:280px;height:180px;background:#6e0f27;border:2px solid #d4af37;border-radius:8px;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 15px 35px #0008}
+  .flap{position:absolute;top:0;width:100%;height:95px;background:#851430;clip-path:polygon(0 0,100% 0,50% 100%);transition:.6s;transform-origin:top}
+  .seal{width:64px;height:64px;border-radius:50%;background:#d4af37;color:#4a0818;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:18px;z-index:2;box-shadow:0 4px 12px #0007}
+  .open .flap{transform:rotateX(180deg)}
+  #app{display:none}
+  section{min-height:100vh;padding:50px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:1px solid #d4af3733}
+  h1{font-size:42px;color:#fff;margin:15px 0}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;width:100%;margin-top:25px}
+  .cell{border:1px solid #d4af37;padding:15px 5px;border-radius:8px;background:#ffffff0d}
+  .cell b{font-size:26px;display:block;color:#fff}
+  .btn{margin-top:25px;padding:12px 26px;background:#d4af37;color:#4a0818;text-decoration:none;border-radius:25px;font-weight:bold}
+  #musicBtn{position:fixed;top:15px;right:15px;background:#d4af37;color:#4a0818;border:none;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;z-index:8;display:none}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="song.mp3" loop></audio>
+<button id="musicBtn" onclick="toggleMusic()">🔊</button>
+
+<div id="env" onclick="openCard()">
+  <p style="margin-bottom:20px;letter-spacing:2px">TAP TO OPEN</p>
+  <div class="box" id="box">
+    <div class="flap"></div>
+    <div class="seal">A&amp;N</div>
+  </div>
+</div>
+
+<div id="app">
+  <section>
+    <p style="letter-spacing:3px;color:#d4af37">ENGAGEMENT INVITATION</p>
+    <h1>Abdelrahman &amp; Nouran</h1>
+    <p style="font-size:20px">Thursday, February 4, 2027</p>
+    <p style="margin-top:8px;color:#d4af37">At 7:00 PM</p>
+  </section>
+
+  <section>
+    <h2 style="color:#d4af37;letter-spacing:2px">COUNTDOWN</h2>
+    <div class="grid">
+      <div class="cell"><b id="d">0</b>Days</div>
+      <div class="cell"><b id="h">0</b>Hours</div>
+      <div class="cell"><b id="m">0</b>Mins</div>
+      <div class="cell"><b id="s">0</b>Secs</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="color:#d4af37;letter-spacing:2px">VENUE LOCATION</h2>
+    <p style="margin-top:10px">We look forward to celebrating with you</p>
+    <a class="btn" href="https://maps.app.goo.gl/TXwrhC6Mxcq4tN8R9?g_st=ac" target="_blank">Open Google Maps</a>
+  </section>
+</div>
+
+<script>
+const music = document.getElementById('song .mb3');
+const musicBtn = document.getElementById('song .mb3');
+
+function openCard(){
+  music.play(song .mp3);
+  musicBtn.style.display = 'block';
+  document.getElementById('box').classList.add('open');
+  setTimeout(()=>{
+    document.getElementById('env').style.opacity=0;
+    setTimeout(()=>{
+      document.getElementById('env').style.display='none';
+      document.getElementById('app').style.display='block';
+    },500);
+  },600);
+}
+
+function toggleMusic(){
+  if(music.paused){ music.play(); musicBtn.textContent='🔊'; }
+  else{ music.pause(); musicBtn.textContent='🔇'; }
+}
+
+const target = new Date('2027-02-04T19:00:00').getTime();
+setInterval(()=>{
+  const diff = Math.max(0, target - Date.now());
+  d.textContent = Math.floor(diff / 86400000);
+  h.textContent = Math.floor(diff % 86400000 / 3600000);
+  m.textContent = Math.floor(diff % 3600000 / 60000);
+  s.textContent = Math.floor(diff % 60000 / 1000);
+},1000);
+</script>
+</body>
+</html>
+
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--burgundy-dark);
+      color: var(--gold-light);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ================= ENVELOPE SCREEN ================= */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, var(--burgundy-main) 0%, var(--burgundy-dark) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      transition: opacity 1s ease, visibility 1s ease;
+      padding: 20px;
+    }
+
+    #envelope-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-hint {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 35px;
+      opacity: 0.9;
+      animation: pulseText 2.5s infinite ease-in-out;
+      text-align: center;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.6; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-4px); }
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 340px;
+      height: 230px;
+      cursor: pointer;
+      perspective: 1200px;
+      transition: transform 0.4s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: scale(1.03);
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #690f26, #420816);
+      border-radius: 8px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7), inset 0 0 0 1.5px rgba(212, 175, 55, 0.45);
+      overflow: hidden;
+    }
+
+    /* Inner Letter Peek */
+    .letter-peek {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      background: var(--cream-bg);
+      border-radius: 4px;
+      border: 1px solid var(--gold-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 2;
+      color: var(--burgundy-main);
+      padding: 15px;
+      text-align: center;
+    }
+
+    .envelope-wrapper.open .letter-peek {
+      transform: translateY(-130px);
+    }
+
+    /* Envelope Pocket Flaps */
+    .pocket-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #5e0d22 50%, transparent 50%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      z-index: 3;
+      border-left: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .pocket-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #5e0d22 50%, transparent 50%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      z-index: 3;
+      border-right: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .pocket-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #4b0919 0%, #680f26 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      z-index: 4;
+      filter: drop-shadow(0 -3px 6px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Top Flap */
+    .flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 135px;
+      background: linear-gradient(180deg, #75122b 0%, #520a1c 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.4s;
+      z-index: 5;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+    }
+
+    .envelope-wrapper.open .flap-top {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 108px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f5d76e, #d4af37 55%, #8a6209 100%);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), inset 0 0 0 4px rgba(138, 98, 9, 0.6), inset 0 0 12px rgba(255, 255, 255, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(75, 9, 25, 0.45);
+    }
+
+    .wax-seal span {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--burgundy-dark);
+      letter-spacing: 1px;
+      text-shadow: 0 1px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      pointer-events: none;
+    }
+
+    /* ================= MAIN INVITATION CONTENT ================= */
+    #main-content {
+      display: none;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+
+    #main-content.visible {
+      display: block;
+      opacity: 1;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      position: relative;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    /* Page 2: Engagement Card */
+    .invitation-section {
+      background: radial-gradient(circle at top, #680f26 0%, var(--burgundy-dark) 85%);
+    }
+
+    .ornate-card {
+      max-width: 620px;
+      width: 100%;
+      background: linear-gradient(180deg, rgba(88, 12, 31, 0.92), rgba(54, 7, 17, 0.96));
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 16px;
+      padding: 50px 30px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 0 0 6px rgba(212, 175, 55, 0.12);
+      position: relative;
+    }
+
+    .bismillah {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      opacity: 0.9;
+    }
+
+    .quran-verse {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #f7ecd0;
+      max-width: 480px;
+      margin: 0 auto 28px;
+      font-style: italic;
+    }
+
+    .divider {
+      width: 140px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+      margin: 22px auto;
+    }
+
+    .subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 14px;
+    }
+
+    .couple-names {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4rem;
+      color: var(--gold-light);
+      line-height: 1.2;
+      margin: 15px 0;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .couple-names .amp {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.6rem;
+      color: var(--gold-primary);
+      margin: 4px 0;
+    }
+
+    .invite-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: #f3e5ab;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .event-details-box {
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 20px 10px;
+      margin: 25px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .event-day {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      letter-spacing: 3px;
+      color: var(--gold-primary);
+      font-weight: 600;
+    }
+
+    .event-date {
+      font-family: 'Cinzel', serif;
+      font-size: 1.55rem;
+      letter-spacing: 2px;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .event-time {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+      color: var(--gold-light);
+    }
+
+    .btn-gold {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 13px 30px;
+      background: linear-gradient(135deg, #e5c158, #b88a1e);
+      color: var(--burgundy-dark);
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Page 3: Countdown Section */
+    .countdown-section {
+      background: linear-gradient(180deg, var(--burgundy-dark) 0%, #4b0919 50%, var(--burgundy-dark) 100%);
+      text-align: center;
+    }
+
+    .section-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      color: var(--gold-primary);
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .section-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      margin-bottom: 40px;
+      font-style: italic;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      max-width: 650px;
+      width: 100%;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 14px;
+      padding: 25px 12px;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .time-number {
+      font-family: 'Cinzel', serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .time-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold-primary);
+      margin-top: 8px;
+      display: block;
+    }
+
+    /* Page 4: Location Section */
+    .location-section {
+      background: radial-gradient(circle at bottom, #680f26 0%, var(--burgundy-dark) 85%);
+      text-align: center;
+    }
+
+    .location-card {
+      max-width: 580px;
+      width: 100%;
+      background: rgba(54, 7, 17, 0.85);
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 16px;
+      padding: 40px 25px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .pin-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--gold-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-primary);
+      font-size: 1.5rem;
+    }
+
+    .map-preview {
+      width: 100%;
+      height: 240px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      margin: 22px 0;
+    }
+
+    .map-preview iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: rgba(243, 229, 171, 0.75);
+      background: #28040c;
+    }
+
+    @media (max-width: 540px) {
+      .envelope-wrapper {
+        width: 300px;
+        height: 205px;
+      }
+      .wax-seal {
+        top: 96px;
+        width: 68px;
+        height: 68px;
+      }
+      .couple-names {
+        font-size: 3.1rem;
+      }
+      .countdown-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .time-number {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: INTERACTIVE BURGUNDY ENVELOPE -->
+  <div id="envelope-screen">
+    <p class="envelope-hint">Tap the wax seal to open your invitation</p>
+    <div class="envelope-wrapper" id="envelope" onclick="openInvitation()">
+      <div class="envelope-body">
+        <div class="letter-peek">
+          <span style="font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 2px;">ENGAGEMENT</span>
+          <strong style="font-family: 'Great Vibes', cursive; font-size: 1.6rem; margin-top: 4px;">Abdelrahman & Nouran</strong>
+        </div>
+        <div class="pocket-left"></div>
+        <div class="pocket-right"></div>
+        <div class="pocket-bottom"></div>
+      </div>
+      <div class="flap-top"></div>
+      <div class="wax-seal">
+        <span>A&amp;N</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN INVITATION FLOW -->
+  <main id="main-content">
+
+    <!-- PAGE 2: ENGAGEMENT INVITATION DETAILS -->
+    <section class="invitation-section" id="details">
+      <div class="ornate-card">
+        <p class="bismillah">In the Name of Allah, the Most Gracious, the Most Merciful</p>
+        <p class="quran-verse">
+          “And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy.”
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="subtitle">Engagement Invitation</p>
+        <p class="invite-text">Together with our families, we joyfully invite you to celebrate the engagement of</p>
+
+        <h1 class="couple-names">
+          Abdelrahman
+          <span class="amp">&amp;</span>
+          Nouran
+        </h1>
+
+        <div class="event-details-box">
+          <span class="event-day">THURSDAY</span>
+          <span class="event-date">FEBRUARY 4, 2027</span>
+          <span class="event-time">AT 7:00 PM</span>
+        </div>
+
+        <button class="btn-gold" onclick="downloadCalendar()">Add to Calendar</button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: LIVE COUNTDOWN -->
+    <section class="countdown-section" id="countdown">
+      <h2 class="section-heading">Counting Down</h2>
+      <p class="section-sub">Until we celebrate our special night together</p>
+
+      <div class="countdown-grid">
+        <div class="time-box">
+          <span class="time-number" id="days">00</span>
+          <span class="time-label">Days</span>
+        </div>
+        <div class="time-box">
+          <span class="time-number" id="hours">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <div class="time-box">
+          <span class="time-number" id="minutes">00</span>
+          <span class="time-label">Minutes</span>
+        </div>
+        <div class="time-box">
+          <span class="time-number" id="seconds">00</span>
+          <span class="time-label">Seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: LOCATION -->
+    <section class="location-section" id="location">
+      <div class="location-card">
+        <div class="pin-icon">📍</div>
+        <h2 class="section-heading" style="font-size: 1.7rem;">Venue Location</h2>
+        <p class="section-sub" style="margin-bottom: 10px;">We can’t wait to welcome you</p>
+
+        <div class="map-preview">
+          <iframe
+            src="https://maps.google.com/maps?q=30.5877,31.5020&z=15&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Engagement Venue Map">
+          </iframe>
+        </div>
+
+        <a
+          href="https://maps.app.goo.gl/TXwrhC6Mxcq4tN8R9?g_st=ac"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-gold">
+          Open in Google Maps
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      Abdelrahman &amp; Nouran &bull; 04.02.2027
+    </footer>
+
+  </main>
+
+  <script>
+    // Open Envelope Animation
+    function openInvitation() {
+      const envelope = document.getElementById('envelope');
+      const screen = document.getElementById('envelope-screen');
+      const main = document.getElementById('main-content');
+
+      envelope.classList.add('open');
+
+      setTimeout(() => {
+        screen.classList.add('hidden');
+        main.style.display = 'block';
+        setTimeout(() => {
+          main.classList.add('visible');
+        }, 50);
+      }, 1100);
+    }
+
+    // Countdown Timer to February 4, 2027 at 7:00 PM
+    const targetDate = new Date('February 4, 2027 19:00:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Generate .ics Calendar File
+    function downloadCalendar() {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Abdelrahman & Nouran//Engagement//EN',
+        'BEGIN:VEVENT',
+        'DTSTART:20270204T190000',
+        'DTEND:20270204T235900',
+        'SUMMARY:Abdelrahman & Nouran Engagement',
+        'DESCRIPTION:Join us to celebrate the engagement of Abdelrahman & Nouran! Location: https://maps.app.goo.gl/TXwrhC6Mxcq4tN8R9?g_st=ac',
+        'LOCATION:https://maps.app.goo.gl/TXwrhC6Mxcq4tN8R9?g_st=ac',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'Abdelrahman-Nouran-Engagement.ics';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>
